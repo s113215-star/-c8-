@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>食材節奏廚房</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>食材節奏廚房</h1>
+    <div id="game-container">
+        <!-- Start Screen -->
+        <div id="start-screen" class="overlay">
+            <h2>食材節奏廚房</h2>
+            <p>在食材落到圓圈時按下對應的按鍵！</p>
+            <p>最高分: <span id="start-high-score">0</span></p>
+            <button id="start-button">開始遊戲</button>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="game-over-screen" class="overlay hidden">
+            <h2>遊戲結束</h2>
+            <p>你的分數: <span id="final-score">0</span></p>
+            <p>最高分: <span id="game-over-high-score">0</span></p>
+            <button id="restart-button">重新開始</button>
+        </div>
+
+        <div id="score-board">分數: <span id="score">0</span></div>
+        <div id="lives-board">生命: <span id="lives">3</span></div>
+        <div id="game-area">
+            <!-- 食材會在這裡出現 -->
+        </div>
+        <div id="action-zones">
+            <div class="zone" id="zone-d">D</div>
+            <div class="zone" id="zone-f">F</div>
+            <div class="zone" id="zone-j">J</div>
+            <div class="zone" id="zone-k">K</div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

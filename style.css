@@ -1,0 +1,185 @@
+body {
+    font-family: 'Helvetica Neue', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+    /* Kitchen tile background */
+    background-color: #eee;
+    background-image: 
+        linear-gradient(45deg, #ccc 25%, transparent 25%), 
+        linear-gradient(-45deg, #ccc 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #ccc 75%),
+        linear-gradient(-45deg, transparent 75%, #ccc 75%);
+    background-size: 20px 20px;
+}
+
+h1 {
+    color: #333;
+    background-color: rgba(255, 255, 255, 0.8);
+    padding: 10px 20px;
+    border-radius: 10px;
+}
+
+#game-container {
+    /* Cutting board style */
+    background-color: #deb887; /* burlywood */
+    width: 400px;
+    height: 600px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3), 0 6px 6px rgba(0,0,0,0.25);
+    border: 5px solid #8b4513; /* saddlebrown */
+}
+
+#score-board {
+    position: absolute;
+    top: 15px;
+    left: 20px;
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 1px 1px 3px #654321;
+}
+
+#lives-board {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 1px 1px 3px #654321;
+}
+
+#game-area {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+#action-zones {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 100px; /* Increased height */
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 0 10px;
+    background-color: rgba(0, 0, 0, 0.1); /* Darker area on the board */
+}
+
+.zone {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%; /* Circular zones */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2em;
+    font-weight: bold;
+    color: #fff;
+    background-color: #8b4513; /* Dark brown */
+    border: 3px solid #654321; /* Darker brown border */
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+    transition: all 0.07s ease;
+}
+
+.ingredient {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    left: 50%; /* Controlled by JS */
+    top: 0; /* Controlled by JS */
+    text-align: center;
+    line-height: 60px;
+    font-size: 48px; /* Bigger emoji */
+    /* No background color, just the emoji */
+}
+
+.zone.active {
+    background-color: #a0522d; /* sienna */
+    transform: scale(1.05);
+    box-shadow: inset 0 0 15px rgba(0,0,0,0.7), 0 0 10px #fff;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    z-index: 10;
+}
+
+.overlay h2 {
+    font-size: 3em;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 5px #000;
+}
+
+.overlay p {
+    font-size: 1.2em;
+    margin-bottom: 20px;
+}
+
+.overlay button {
+    padding: 15px 30px;
+    font-size: 1.5em;
+    color: #333;
+    background-color: #fff;
+    border: 3px solid #8b4513;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.overlay button:hover {
+    background-color: #f0e68c; /* khaki */
+    transform: scale(1.05);
+}
+
+.hidden {
+    display: none;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+}
+
+.hit-feedback {
+    position: absolute;
+    font-size: 2em;
+    font-weight: bold;
+    pointer-events: none; /* So it doesn't interfere with clicks */
+    animation: fadeUp 0.6s ease-out forwards;
+    z-index: 5;
+}
+
+.hit-feedback.perfect {
+    color: #ffc107; /* Amber */
+    text-shadow: 0 0 5px #fff, 0 0 10px #ffc107;
+}
+
+.hit-feedback.good {
+    color: #4caf50; /* Green */
+    text-shadow: 0 0 5px #fff;
+}
